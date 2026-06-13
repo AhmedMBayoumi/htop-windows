@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller build output
+app/build/
+app/dist/
+app/*.spec
+
+# Flow Launcher plugin: vendored dependency (reinstalled via setup.bat)
+flow-launcher-plugin/lib/
+
+# Inno Setup output
+installer/Output/
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

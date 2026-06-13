@@ -1,0 +1,12 @@
+{
+  "ID": "A1B2C3D4E5F647889900HTOPWIN0001",
+  "ActionKeyword": "htop",
+  "Name": "Htop",
+  "Description": "System monitor for Flow Launcher: live CPU/RAM, list & kill the heaviest processes, and open the full Htop for Windows window.",
+  "Author": "Ahmed Bayoumi",
+  "Version": "1.0.0",
+  "Language": "python",
+  "Website": "https://github.com/AhmedMBayoumi/htop-windows",
+  "IcoPath": "Images\\icon.png",
+  "ExecuteFileName": "main.py"
+}

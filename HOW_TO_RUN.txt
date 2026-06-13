@@ -1,0 +1,179 @@
+============================================================================
+  HTOP FOR WINDOWS  +  FLOW LAUNCHER PLUGIN
+  by Ahmed Bayoumi
+============================================================================
+
+This package contains TWO things:
+
+  1) "Htop for Windows"  - a desktop app that looks like Linux htop
+                           (CPU core meters, RAM/Swap bars, process list,
+                            F1-F9 bar) with adjustable opacity, custom
+                            colours, and a GLOBAL hotkey to show/hide it.
+
+  2) A Flow Launcher plugin - type "htop" in Flow Launcher to see live
+                              CPU/RAM, list & kill processes, and open the
+                              full Htop window.
+
+----------------------------------------------------------------------------
+  PART 1  -  THE APP  (easiest way: use the installer)
+----------------------------------------------------------------------------
+
+OPTION A - Install it (recommended)
+  1. Open the "installer" folder.
+  2. Right-click  "Install-HtopWindows.ps1"  ->  "Run with PowerShell".
+       (If Windows blocks it, open PowerShell and run:
+          powershell -ExecutionPolicy Bypass -File "Install-HtopWindows.ps1" )
+  3. That's it - a "Htop for Windows" shortcut appears on the Desktop and in
+     the Start Menu, and an entry is added to "Apps & features".
+
+  UPDATING to a newer version:
+     Just run the installer again - it overwrites the old version in place and
+     refreshes the shortcuts. Your settings are kept, and the colour theme is
+     refreshed automatically. (No need to uninstall first.)
+
+  UNINSTALLING - any of these:
+     * "Apps & features" (Settings) -> Htop for Windows -> Uninstall
+     * Start Menu -> "Uninstall Htop for Windows"
+     * double-click  installer\Uninstall.bat
+     * or:  powershell -ExecutionPolicy Bypass -File "Uninstall-HtopWindows.ps1"
+     Your settings in %APPDATA%\HtopWindows are kept. To delete those too, run
+     the uninstaller with the  -PurgeSettings  switch (or  Uninstall.bat /purge ).
+
+  Want it to start automatically at login?  Run the installer like this:
+     powershell -ExecutionPolicy Bypass -File "Install-HtopWindows.ps1" -StartAtLogin
+
+OPTION B - Just run the ready-made program, no install
+  Double-click:   app\dist\HtopWindows.exe
+  (No Python needed - everything is bundled inside that .exe.)
+
+OPTION C - Run from source (needs Python 3.9+)
+  1. Open a terminal in the "app" folder.
+  2. pip install -r requirements.txt
+  3. python htop_windows.py
+
+OPTION D - Make a classic Setup.exe wizard (optional)
+  1. Build the exe:  double-click  app\build_exe.bat
+  2. Install Inno Setup 6:  https://jrsoftware.org/isdl.php
+  3. Open  installer\htop_windows.iss  in Inno Setup and click "Build".
+     The wizard installer appears in  installer\Output\HtopWindows-Setup.exe
+
+USING THE APP
+
+  KEYS
+  * Arrow keys / PageUp / PageDown / Home / End / mouse wheel -> move selection.
+    The selection bar follows the SAME process as the list refreshes, and as you
+    search and clear it -- it won't jump to a different row under you.
+  * F1 Help   F2 Setup   F3 Search   F4 Tree   F5 SortBy
+    F6 Pri -   F7 Pri +   F8 Kill    F9 Quit   (q also quits)
+  * F6 / F7 = Pri - / Pri + : LOWER / RAISE the selected process's priority.
+    The PRI column updates to show the change.
+  * The matching number keys 1..9 do the same as F1..F9.
+  * Click any label on the coloured key bar at the bottom with the mouse too.
+
+  MOUSE
+  * Click a process row to select it.
+  * RIGHT-CLICK a process for a menu (styled to match the app): Kill, Force kill,
+    Restart, raise/lower priority, Copy PID, Copy name. (This works while a
+    search is open, so you can kill a found process without closing the search.)
+  * Click a column header (CPU%, MEM, PID, RES, TIME+, USER, CMD) to sort by it;
+    click the SAME header again to flip ascending <-> descending. The active
+    sort column shows a small arrow.
+
+  SEARCH  (F3, or the Search button on the bottom bar)
+  * Type to filter the list live.
+  * Press Enter or F3 (or click Search again) to HIDE the search box while
+    KEEPING the filter applied (you'll see "Filter: ..." stay on screen).
+  * Press Esc to clear the search completely.
+
+  THE WINDOW (custom frame)
+  By default Htop draws its OWN window frame instead of the Windows one:
+  * Drag the dark title bar to MOVE the window. Dragging is now SMOOTH
+    (handed to Windows itself), and it works even when maximised - just
+    drag and the window pulls loose.
+  * Drag the corner grip ( the small > mark, bottom-right ) to RESIZE.
+  * The three dots (top-right) = minimise (yellow) / maximise (green) /
+    close (red). Double-click the title bar to maximise/restore.
+  * HIDE THE TOP BAR: F2 Setup -> Window/Border -> uncheck "Show custom
+    title bar". With it hidden you can still MOVE the window by holding
+    ALT and dragging anywhere on it.
+  * The window REMEMBERS its size, position and maximised state between runs.
+  * It shows up in the TASKBAR and in Alt+Tab, so you can switch to it like any
+    normal app (and pin/run it at startup).
+  * Prefer the normal Windows frame? F2 Setup -> Window/Border ->
+    uncheck "Custom window frame".
+
+  GLOBAL HOTKEY (show/hide from anywhere):  default = Ctrl + Alt + H
+  Press it from any app to pop Htop up or hide it again.
+
+  CUSTOMISATION  (F2 Setup - tabbed):
+  * General  - window opacity, "Transparent background (text stays solid)",
+               refresh rate (lower ms = more real-time, down to 250 ms),
+               always-on-top, two-column CPU meters, show full program path,
+               MEM column display (percent / value in MB-GB / both), sort
+               column/direction, global hotkey.
+  * Font     - font family (bundled "Fira Code", same as Garuda's terminal,
+               or any installed font), size, bold.
+  * Window/Border - custom frame on/off, title bar on/off + its text,
+               border thickness (set to 0 to make the border INVISIBLE),
+               border colour.
+  * Colours  - every single colour: background, text, the green/yellow/red
+               palette, table header & selection, function-bar, the custom
+               border & title bar, and the meter colours.
+  * Meters   - bar fill character ( |  block  #  = ... ), the colour
+               thresholds along the bar, and the table CPU%/MEM% warn/hot
+               thresholds.
+  "Reset ALL to defaults" is on the Setup window if you want to start over.
+  Settings save automatically to:  %APPDATA%\HtopWindows\config.json
+
+  Note: to kill/renice processes owned by the system or other users, run the
+  app as Administrator (right-click -> Run as administrator).
+
+----------------------------------------------------------------------------
+  PART 2  -  THE FLOW LAUNCHER PLUGIN
+----------------------------------------------------------------------------
+
+INSTALL
+  1. Make sure Flow Launcher is installed (https://flowlauncher.com) and that
+     its Python plugin support is enabled (Flow downloads a Python runtime
+     automatically the first time you use a Python plugin).
+  2. Copy the whole "flow-launcher-plugin" folder into Flow Launcher's
+     plugins folder. Open it quickly by typing this in Flow:
+         userdata
+     then go into:  Plugins\   and paste the folder there. Rename it to
+     something like "Htop" if you want.
+        (Full path is usually:
+         %APPDATA%\FlowLauncher\Plugins\Htop )
+  3. The plugin already ships with its dependency (psutil) inside its "lib"
+     folder, so it works out of the box. If you ever need to reinstall it,
+     double-click  setup.bat  inside the plugin folder.
+  4. Restart Flow Launcher  (type "Restart Flow Launcher" in Flow, or quit
+     and reopen it).
+
+USE
+  * Open Flow Launcher (default Alt+Space) and type:   htop
+      - The first line shows live CPU %, RAM used/total, swap and uptime.
+        Press Enter on it to open the full Htop for Windows window.
+      - Below it are the heaviest processes (most CPU first).
+  * Filter by name:        htop chrome
+  * Press Enter on a process row to KILL it.
+  * Press the right-arrow / Shift+Enter on a process for more options
+    (kill, or open the full Htop window).
+
+  Tip: the "open the full Htop window" action looks for the installed app
+  (Part 1). Install the app first (Option A) so this works everywhere.
+
+----------------------------------------------------------------------------
+  TROUBLESHOOTING
+----------------------------------------------------------------------------
+  * "Windows protected your PC" when running the exe / script:
+      It's just SmartScreen because the file isn't code-signed. Click
+      "More info" -> "Run anyway".
+  * Global hotkey doesn't work:
+      Another app may already be using the same combo - pick a different one in
+      F2 Setup (the app uses Windows' RegisterHotKey, so if the combo is taken
+      it just won't register). No Administrator rights are needed for the hotkey.
+  * Plugin shows "psutil is not installed":
+      Run setup.bat inside the plugin folder, then restart Flow Launcher.
+
+  Built and tested on Windows 11, Python 3.14.
+============================================================================
