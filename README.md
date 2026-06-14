@@ -11,6 +11,25 @@ The app reads process data through the native Windows
 (administrator is only needed to kill or change the priority of processes owned
 by other users or the system).
 
+## Download
+
+Prebuilt package (no Python required):
+
+**[Download HtopWindows.zip](https://github.com/AhmedMBayoumi/htop-windows/releases/latest/download/HtopWindows.zip)** — or browse all builds on the [Releases page](https://github.com/AhmedMBayoumi/htop-windows/releases/latest).
+
+The zip contains:
+
+- `app/dist/HtopWindows.exe` — the prebuilt application.
+- `installer/` — the one-click PowerShell installer (`Install-HtopWindows.ps1`),
+  the uninstaller (`Uninstall-HtopWindows.ps1` / `Uninstall.bat`), and an Inno
+  Setup wizard script.
+- `flow-launcher-plugin/` — the Flow Launcher plugin (with `psutil` bundled).
+- `HOW_TO_RUN.txt` — step-by-step instructions for every install option.
+- The full source code.
+
+After unzipping, either run `app/dist/HtopWindows.exe` directly or run
+`installer/Install-HtopWindows.ps1` to add Start Menu and Desktop shortcuts.
+
 ## Components
 
 | Path | What it is |
